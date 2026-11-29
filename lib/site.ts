@@ -19,6 +19,8 @@ export const projects = [
 ] as const;
 export type Project = (typeof projects)[number];
 
+export const localeNames = { 'en-US': 'English', 'zh-CN': '简体中文' } as const;
+
 export function localizedPath(locale: Locale, path = '/') {
   return `${locale === defaultLocale ? '' : `/${locale}`}${path}`;
 }
