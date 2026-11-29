@@ -22,6 +22,10 @@ GitHub Actions supplies `NEXT_PUBLIC_BASE_PATH` from Pages, normally `/docs`. To
 
 The interface is the stock Fumadocs UI: guides render in the official Glass layout (`fumadocs-ui/layouts/glass`) and the theme is the official VitePress theme. `app/global.css` imports `fumadocs-ui/css/generated/glass.css`, `fumadocs-ui/css/vitepress.css` and `fumadocs-ui/css/preset.css`, then overrides only the dark brand color: VitePress ships `#a8b1ff`, which reads as purple, so `.dark` sets `--color-fd-primary` and `--color-fd-ring` to `#6ea8fe`. Light mode keeps the official `#3451b2`. Do not add any other palette, component styles, or borders. The homepage project index is plain Tailwind utilities over the theme's `fd-*` tokens.
 
+## Brand assets
+
+The organization avatar and the launcher product icon are hotlinked from the links the maintainer provided, in `lib/site.ts` (`brandAvatar`, `projectIcons`). The avatar is the header brand mark and the favicon; the launcher icon appears in the project index and the Docs menu; projects without an icon fall back to a Lucide glyph. Both images must be transparent PNGs so they read on the light and dark themes alike — the launcher icon is RGBA, while the org avatar is currently RGB on a black matte and shows as a dark tile in light mode. Replace the links in `lib/site.ts` when new exports arrive; do not add locally stored copies.
+
 ## Content source
 
 Only `content/docs/<locale>/<project>/` is compiled. Supported locales are `en-US` and `zh-CN`; registered projects are `launcher` and `bepack`. Place reviewed `.mdx` or `.md` files there with a `title` in frontmatter. Use lowercase kebab-case filenames and directories and an optional `meta.json` for sidebar order. Keep the same project and relative slug across translations; pages without a matching translation link to the other language's project page. The project landing page is generated, so a top-level project `index.mdx` is reserved.

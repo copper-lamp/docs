@@ -1,4 +1,4 @@
-import { BookOpen, Languages, LibraryBig } from 'lucide-react';
+import { BookOpen, Languages } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -6,6 +6,7 @@ import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { defineI18nUI } from 'fumadocs-ui/i18n';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { Provider } from '@/components/provider';
+import { BrandAvatar } from '@/components/brand-avatar';
 import { ProjectIcon } from '@/components/project-icon';
 import { i18n, publishedPages } from '@/lib/source';
 import { absoluteUrl, alternateLocale, copy, guidesPath, localizedPath, organization, projects, type Locale } from '@/lib/site';
@@ -71,7 +72,7 @@ export function siteNavigation(locale: Locale, alternatePath: string, translated
     githubUrl: organization,
     nav: {
       url: localizedPath(locale),
-      title: <><LibraryBig aria-hidden="true" size={19} className="text-fd-primary" /> {t.site}</>,
+      title: <><BrandAvatar className="size-5" /> {t.site}</>,
     },
     links: [
       ...(withMenu

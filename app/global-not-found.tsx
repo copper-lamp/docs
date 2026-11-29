@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { copy, defaultLocale } from '@/lib/site';
+import { brandAvatar, copy, defaultLocale } from '@/lib/site';
 import './global.css';
 
 export const metadata = { title: 'Page not found | CopperGolem Docs' };
@@ -8,6 +8,9 @@ export default function NotFound() {
   const t = copy[defaultLocale];
   return (
     <html lang={defaultLocale}>
+      <head>
+        <link rel="icon" href={brandAvatar} type="image/png" />
+      </head>
       <body>
         <main className="site-index">
           <h1 className="text-3xl font-semibold">{t.notFound}</h1>

@@ -5,6 +5,13 @@ export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const siteOrigin = 'https://copper-lamp.github.io';
 export const organization = 'https://github.com/copper-lamp';
 
+export const brandAvatar = 'https://pic1.imgdb.cn/i/03560NpdTGXmsdId0i7G1O.png';
+
+export const projectIcons: Record<'launcher' | 'bepack', string | null> = {
+  launcher: 'https://pic1.imgdb.cn/i/03560NzoejzFTgmI6uZlha.png',
+  bepack: null,
+};
+
 export const projects = [
   { slug: 'launcher', repository: `${organization}/CopperGolemLauncher` },
   { slug: 'bepack' },
