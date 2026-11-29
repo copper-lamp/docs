@@ -1,0 +1,9 @@
+{
+  "title": "Settings and data",
+  "pages": [
+    "general",
+    "updates",
+    "storage",
+    "backup"
+  ]
+}

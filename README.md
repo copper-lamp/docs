@@ -30,6 +30,12 @@ Every brand file must be a transparent PNG so it reads on the light and dark the
 
 ## Content source
 
-Only `content/docs/<locale>/<project>/` is compiled. Supported locales are `en-US` and `zh-CN`; registered projects are `launcher` and `bepack`. Place reviewed `.mdx` or `.md` files there with a `title` in frontmatter. Use lowercase kebab-case filenames and directories and an optional `meta.json` for sidebar order. Keep the same project and relative slug across translations; pages without a matching translation link to the other language's project page. The project landing page is generated, so a top-level project `index.mdx` is reserved.
+Only `content/docs/<locale>/<project>/` is compiled. Supported locales are `en-US` and `zh-CN`; registered projects are `launcher` and `bepack`. Place reviewed `.mdx` or `.md` files there with a `title` in frontmatter. Use lowercase kebab-case filenames and directories.
+
+The first directory below the project is a sidebar group: `content/docs/en-US/launcher/getting-started/install.mdx` renders at `/guides/launcher/getting-started/install/` under the `Getting started` group. Every group needs a `meta.json` with its display `title` and the page names in reading order under `pages`; the project folder's `meta.json` carries the project title. Groups and their order therefore live in content, not in code. The sidebar lists one project at a time, and the `Docs` menu in the header switches projects.
+
+Keep the same project and relative slug across translations; pages without a matching translation link to the other language's project page. The project landing page is generated, so a top-level project `index.mdx` is reserved; it lists the project's groups.
+
+The checked-in launcher pages are structure only: each holds a `This page is being written` callout. Replace that callout with the guide body and keep the frontmatter title and description.
 
 These directories are for public user guides maintained by the project teams. Do not copy internal engineering notes into them. Project registration, navigation labels, and project links are maintained in `lib/site.ts`.

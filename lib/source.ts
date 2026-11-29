@@ -1,5 +1,6 @@
 import { defineI18n } from 'fumadocs-core/i18n';
 import { loader } from 'fumadocs-core/source';
+import type { Folder, Node, Root } from 'fumadocs-core/page-tree';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { defaultLocale, guidesPath, locales, projects, type Locale } from './site';
@@ -51,4 +52,19 @@ export function publishedPages(locale: Locale) {
   return source.getPages(locale).filter((page) =>
     page.slugs.length > 1 && projects.some(({ slug }) => slug === page.slugs[0]),
   );
+}
+
+function hasPageUnder(node: Node, prefix: string): boolean {
+  if (node.type === 'page') return node.url.startsWith(prefix);
+  if (node.type === 'folder') return node.children.some((child) => hasPageUnder(child, prefix));
+  return false;
+}
+
+// The sidebar shows one project at a time; the Docs menu in the header switches projects.
+export function projectTree(locale: Locale, project: string, name: string): Root {
+  const prefix = guidesPath(locale, [project]);
+  const folder = source.getPageTree(locale).children.find(
+    (node): node is Folder => node.type === 'folder' && hasPageUnder(node, prefix),
+  );
+  return { name, children: folder ? folder.children : [] };
 }

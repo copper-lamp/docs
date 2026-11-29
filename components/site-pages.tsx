@@ -8,7 +8,7 @@ import type { Root } from 'fumadocs-core/page-tree';
 import { getMDXComponents } from '@/components/mdx';
 import { ProjectIcon } from '@/components/project-icon';
 import { pageMetadata, SiteHomeLayout, siteNavigation } from '@/components/site-layout';
-import { publishedPages, source } from '@/lib/source';
+import { projectTree, publishedPages, source } from '@/lib/source';
 import { alternateLocale, copy, guidesPath, localizedPath, projects, type Locale } from '@/lib/site';
 
 function ProjectList({ locale }: { locale: Locale }) {
@@ -85,23 +85,11 @@ export function GuidePage({ locale, slug }: { locale: Locale; slug: string[] }) 
   const t = copy[locale];
   const title = t.projects[project.slug].title;
   const guides = publishedPages(locale);
-  const tree: Root = {
-    name: title,
-    children: projects.map((item) => {
-      const name = t.projects[item.slug].title;
-      const url = guidesPath(locale, [item.slug]);
-      const pages = guides
-        .filter((guide) => guide.slugs[0] === item.slug)
-        .map((guide) => ({ type: 'page' as const, name: guide.data.title, url: guide.url, description: guide.data.description }));
-      return pages.length
-        ? { type: 'folder' as const, name, children: [{ type: 'page' as const, name, url }, ...pages] }
-        : { type: 'page' as const, name, url };
-    }),
-  };
+  const tree: Root = projectTree(locale, project.slug, title);
   const Body = page?.data.body;
 
   return (
-    <DocsLayout {...siteNavigation(locale, alternatePath, translated, false)} tree={tree} tabs={false}>
+    <DocsLayout {...siteNavigation(locale, alternatePath, translated)} tree={tree} tabs={false}>
       <DocsPage toc={page?.data.toc} full={page?.data.full}>
         <DocsTitle>{page?.data.title ?? title}</DocsTitle>
         <DocsDescription>{page?.data.description ?? t.projects[project.slug].description}</DocsDescription>
@@ -116,13 +104,25 @@ export function GuidePage({ locale, slug }: { locale: Locale; slug: string[] }) 
                   <p>{t.empty}</p>
                 </div>
               ) : (
-                <ul>
-                  {guides.map((guide) => (
-                    <li key={guide.url}>
-                      <Link href={guide.url}>{guide.data.title}</Link>
-                    </li>
-                  ))}
-                </ul>
+                <div className="not-prose mt-2 grid gap-8 sm:grid-cols-2">
+                  {tree.children.map((group, groupIndex) => {
+                    if (group.type !== 'folder') return null;
+                    return (
+                      <section key={groupIndex}>
+                        <h2 className="text-sm font-semibold">{group.name}</h2>
+                        <ul className="mt-3 grid gap-2">
+                          {group.children.map((item, itemIndex) => (
+                            item.type === 'page' ? (
+                              <li key={itemIndex}>
+                                <Link className="text-sm" href={item.url}>{item.name}</Link>
+                              </li>
+                            ) : null
+                          ))}
+                        </ul>
+                      </section>
+                    );
+                  })}
+                </div>
               )}
               {'repository' in project && (
                 <p className="not-prose">
