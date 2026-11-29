@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { brandAvatar, copy, defaultLocale } from '@/lib/site';
 import './global.css';
 
-export const metadata = { title: 'Page not found | CopperGolem Docs' };
+export const metadata = { title: 'Page not found | CopperLamp Docs' };
 
 export default function NotFound() {
   const t = copy[defaultLocale];

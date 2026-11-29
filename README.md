@@ -1,6 +1,6 @@
 # CopperLamp Docs
 
-Static Next.js + Fumadocs MDX site for the [CopperGolem organization](https://github.com/copper-lamp). The public site is at <https://copper-lamp.github.io/docs/>. English is the default; Simplified Chinese uses the `/zh-CN/` prefix.
+Static Next.js + Fumadocs MDX site for the [CopperLamp organization](https://github.com/copper-lamp). The public site is at <https://copper-lamp.github.io/docs/>. English is the default; Simplified Chinese uses the `/zh-CN/` prefix.
 
 ## Development
 
@@ -24,7 +24,9 @@ The interface is the stock Fumadocs UI: guides render in the official Glass layo
 
 ## Brand assets
 
-The organization avatar and the launcher product icon are hotlinked from the links the maintainer provided, in `lib/site.ts` (`brandAvatar`, `projectIcons`). The avatar is the header brand mark and the favicon; the launcher icon appears in the project index and the Docs menu; projects without an icon fall back to a Lucide glyph. Both images must be transparent PNGs so they read on the light and dark themes alike — the launcher icon is RGBA, while the org avatar is currently RGB on a black matte and shows as a dark tile in light mode. Replace the links in `lib/site.ts` when new exports arrive; do not add locally stored copies.
+The organization avatar is a repository asset at `public/brand/organization-avatar.png`, exposed through `brandAvatar` in `lib/site.ts`; it is prefixed with `NEXT_PUBLIC_BASE_PATH`, so the header mark and the favicon resolve under `/docs`. The launcher product icon is hotlinked from the link the maintainer provided, in `projectIcons`; projects without an icon fall back to a Lucide glyph.
+
+Every brand file must be a transparent PNG so it reads on the light and dark themes alike. The image host flattens the avatar onto a black matte, so the checked-in copy has that matte keyed out to real alpha (300×300; the source had exactly `(0,0,0)` matte and a hard edge, so nothing else changed). When a new avatar export arrives, regenerate the file from the source instead of pointing `brandAvatar` back at the image host. The launcher icon is a 1024×1024 export shown at 20px; replace the link with a smaller export when one is available.
 
 ## Content source
 

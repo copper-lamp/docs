@@ -5,7 +5,8 @@ export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const siteOrigin = 'https://copper-lamp.github.io';
 export const organization = 'https://github.com/copper-lamp';
 
-export const brandAvatar = 'https://pic1.imgdb.cn/i/03560NpdTGXmsdId0i7G1O.png';
+// Self-hosted so the icon has a real alpha channel; brand art must stay transparent.
+export const brandAvatar = `${basePath}/brand/organization-avatar.png`;
 
 export const projectIcons: Record<'launcher' | 'bepack', string | null> = {
   launcher: 'https://pic1.imgdb.cn/i/03560NzoejzFTgmI6uZlha.png',
@@ -36,8 +37,8 @@ export function absoluteUrl(path: string) {
 
 export const copy = {
   'en-US': {
-    site: 'CopperGolem Docs', home: 'Projects', docs: 'Docs', github: 'GitHub organization',
-    intro: 'User guides for projects from the CopperGolem organization.',
+    site: 'CopperLamp Docs', home: 'Projects', docs: 'Docs', github: 'GitHub organization',
+    intro: 'User guides for projects from the CopperLamp organization.',
     indexIntro: 'Choose a project to browse its user guides.',
     empty: 'No guides have been published for this project yet.',
     searchEmpty: 'No guides have been published in this language yet.',
@@ -51,8 +52,8 @@ export const copy = {
     },
   },
   'zh-CN': {
-    site: '铜傀儡文档', home: '项目', docs: '文档', github: 'GitHub 组织',
-    intro: '铜傀儡组织各项目的用户指南。',
+    site: '铜灯文档', home: '项目', docs: '文档', github: 'GitHub 组织',
+    intro: '铜灯组织各项目的用户指南。',
     indexIntro: '选择项目，查看对应的用户指南。',
     empty: '该项目暂未发布用户指南。',
     searchEmpty: '此语言下暂未发布用户指南。',
