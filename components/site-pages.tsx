@@ -1,30 +1,52 @@
-import { BookOpen } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/notebook/page';
+import { DocsLayout } from 'fumadocs-ui/layouts/glass';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/glass/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import type { Folder } from 'fumadocs-core/page-tree';
+import type { Root } from 'fumadocs-core/page-tree';
 import { getMDXComponents } from '@/components/mdx';
-import { ProjectIndex, RepositoryLink } from '@/components/project-index';
+import { ProjectIcon } from '@/components/project-icon';
 import { pageMetadata, SiteHomeLayout, siteNavigation } from '@/components/site-layout';
 import { publishedPages, source } from '@/lib/source';
 import { alternateLocale, copy, guidesPath, localizedPath, projects, type Locale } from '@/lib/site';
+
+function ProjectList({ locale }: { locale: Locale }) {
+  const t = copy[locale];
+  return (
+    <ul className="grid gap-3">
+      {projects.map((project) => (
+        <li key={project.slug}>
+          <Link
+            href={guidesPath(locale, [project.slug])}
+            className="group flex items-center gap-4 rounded-xl bg-fd-card p-4 shadow-sm transition-colors hover:bg-fd-accent"
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-fd-background text-fd-primary">
+              <ProjectIcon slug={project.slug} className="size-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium">{t.projects[project.slug].title}</span>
+              <span className="block text-sm text-fd-muted-foreground">{t.projects[project.slug].description}</span>
+            </span>
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-fd-muted-foreground" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function IndexPage({ locale, docs = false }: { locale: Locale; docs?: boolean }) {
   const t = copy[locale];
   const other = alternateLocale(locale);
   return (
     <SiteHomeLayout locale={locale} alternatePath={docs ? guidesPath(other) : localizedPath(other)}>
-      <div className="site-index">
-        <header className="index-heading">
-          <h1>{docs ? t.guides : t.site}</h1>
-          <p>{docs ? t.indexIntro : t.intro}</p>
-        </header>
-        <section aria-label={t.home}>
-          {!docs && <h2>{t.home}</h2>}
-          <ProjectIndex locale={locale} />
-        </section>
+      <div className="mx-auto w-full max-w-3xl px-6 py-16">
+        <h1 className="text-3xl font-semibold tracking-tight">{docs ? t.guides : t.site}</h1>
+        <p className="mt-3 text-fd-muted-foreground">{docs ? t.indexIntro : t.intro}</p>
+        <div className="mt-8">
+          <ProjectList locale={locale} />
+        </div>
       </div>
     </SiteHomeLayout>
   );
@@ -45,8 +67,7 @@ function resolveGuide(locale: Locale, slug: string[]) {
   if (slug.length > 1 && !page) notFound();
   const other = alternateLocale(locale);
   const translated = !page || Boolean(source.getPage(slug, { language: other }));
-  const alternatePath = guidesPath(other, translated ? slug : [project.slug]);
-  return { project, page, alternatePath, translated };
+  return { project, page, alternatePath: guidesPath(other, translated ? slug : [project.slug]), translated };
 }
 
 export function guideMetadata(locale: Locale, slug: string[]) {
@@ -63,30 +84,52 @@ export function GuidePage({ locale, slug }: { locale: Locale; slug: string[] }) 
   const { project, page, alternatePath, translated } = resolveGuide(locale, slug);
   const t = copy[locale];
   const title = t.projects[project.slug].title;
-  const root = source.getPageTree(locale);
-  const folder = root.children.find((node): node is Folder => node.type === 'folder' && node.$ref?.folder === project.slug);
-  const projectUrl = guidesPath(locale, [project.slug]);
-  const guides = publishedPages(locale).filter((item) => item.slugs[0] === project.slug);
-  const tree = {
-    ...root,
+  const guides = publishedPages(locale);
+  const tree: Root = {
     name: title,
-    children: [{ type: 'page' as const, name: title, url: projectUrl }, ...(folder?.children ?? [])],
+    children: projects.map((item) => {
+      const name = t.projects[item.slug].title;
+      const url = guidesPath(locale, [item.slug]);
+      const pages = guides
+        .filter((guide) => guide.slugs[0] === item.slug)
+        .map((guide) => ({ type: 'page' as const, name: guide.data.title, url: guide.url, description: guide.data.description }));
+      return pages.length
+        ? { type: 'folder' as const, name, children: [{ type: 'page' as const, name, url }, ...pages] }
+        : { type: 'page' as const, name, url };
+    }),
   };
   const Body = page?.data.body;
 
   return (
-    <DocsLayout {...siteNavigation(locale, alternatePath, translated)} nav={{ ...siteNavigation(locale, alternatePath, translated).nav, mode: 'top' }} tree={tree} tabs={false}>
+    <DocsLayout {...siteNavigation(locale, alternatePath, translated, false)} tree={tree} tabs={false}>
       <DocsPage toc={page?.data.toc} full={page?.data.full}>
         <DocsTitle>{page?.data.title ?? title}</DocsTitle>
         <DocsDescription>{page?.data.description ?? t.projects[project.slug].description}</DocsDescription>
         <DocsBody>
-          {Body && page ? <Body components={getMDXComponents({ a: createRelativeLink(source, page) })} /> : (
+          {Body && page ? (
+            <Body components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+          ) : (
             <>
-              <RepositoryLink project={project} locale={locale} />
               {guides.length === 0 ? (
-                <div className="guide-empty not-prose"><BookOpen aria-hidden="true" size={21} /> <p>{t.empty}</p></div>
+                <div className="not-prose flex items-center gap-3 rounded-xl bg-fd-muted p-4 text-sm text-fd-muted-foreground">
+                  <BookOpen aria-hidden="true" className="size-5 shrink-0 text-fd-primary" />
+                  <p>{t.empty}</p>
+                </div>
               ) : (
-                <ul>{guides.map((guide) => <li key={guide.url}><Link href={guide.url}>{guide.data.title}</Link></li>)}</ul>
+                <ul>
+                  {guides.map((guide) => (
+                    <li key={guide.url}>
+                      <Link href={guide.url}>{guide.data.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {'repository' in project && (
+                <p className="not-prose">
+                  <a className="inline-flex items-center gap-1.5 text-sm text-fd-primary" href={project.repository}>
+                    {t.repository} <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </a>
+                </p>
               )}
             </>
           )}

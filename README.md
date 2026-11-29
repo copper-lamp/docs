@@ -4,17 +4,21 @@ Static Next.js + Fumadocs MDX site for the [CopperGolem organization](https://gi
 
 ## Development
 
-Use Node.js 24 and npm.
+Use Node.js 24 and pnpm 11 (the version pinned in `packageManager`).
 
 ```sh
-npm ci
-npm run dev
-npm run types:check
-npm run build
-npm run test:export
+pnpm install
+pnpm run dev
+pnpm run types:check
+pnpm run build
+pnpm run test:export
 ```
 
 GitHub Actions supplies `NEXT_PUBLIC_BASE_PATH` from Pages, normally `/docs`. To reproduce that build locally, set the variable for both `build` and `test:export`. Publish `out/` as a static artifact, retaining `_next/`, `404.html`, and `search-index.json`.
+
+## Interface
+
+The interface is the stock Fumadocs UI: guides render in the official Glass layout (`fumadocs-ui/layouts/glass`) and the theme is the official VitePress theme. `app/global.css` only imports `fumadocs-ui/css/generated/glass.css`, `fumadocs-ui/css/vitepress.css` and `fumadocs-ui/css/preset.css`; do not add a custom palette, component styles, or borders. The homepage project index is plain Tailwind utilities over the theme's `fd-*` tokens.
 
 ## Content source
 

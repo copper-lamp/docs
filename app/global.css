@@ -1,65 +1,13 @@
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/generated/glass.css';
+@import 'fumadocs-ui/css/vitepress.css';
 @import 'fumadocs-ui/css/preset.css';
 
-:root {
-  --color-fd-background: #f6f7f9;
-  --color-fd-card: #fff;
-  --color-fd-popover: #fff;
-  --color-fd-foreground: #1f2328;
-  --color-fd-muted: #eceff2;
-  --color-fd-muted-foreground: #59636e;
-  --color-fd-border: #e1e5ea;
-  --color-fd-primary: #873d13;
-  --color-fd-primary-foreground: #fff;
-  --color-fd-accent: #eceff2;
-  --color-fd-accent-foreground: #1f2328;
-  --site-shadow: 0 1px 2px #1f23280f;
-  --site-shadow-hover: 0 1px 2px #1f232814, 0 2px 8px #1f23280f;
+html {
+  scrollbar-gutter: stable;
 }
 
-.dark {
-  --color-fd-background: #0d1117;
-  --color-fd-card: #161b22;
-  --color-fd-popover: #1c2129;
-  --color-fd-foreground: #e6edf3;
-  --color-fd-muted: #1c2129;
-  --color-fd-muted-foreground: #9ba5af;
-  --color-fd-border: #222830;
-  --color-fd-primary: #e59355;
-  --color-fd-primary-foreground: #0d1117;
-  --color-fd-accent: #222830;
-  --color-fd-accent-foreground: #e6edf3;
-  --site-shadow: 0 1px 2px #0005;
-  --site-shadow-hover: 0 2px 8px #0007;
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
 }
-
-html { scrollbar-gutter: stable; }
-body { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
-:focus-visible { outline: 2px solid var(--color-fd-primary); outline-offset: 3px; }
-.site-index { width: min(100%, 52rem); margin-inline: auto; padding: 4rem 1.5rem; }
-.index-heading { margin-bottom: 2rem; }
-.index-heading h1 { font-size: 2.25rem; line-height: 1.15; font-weight: 650; }
-.index-heading p { margin-top: .75rem; color: var(--color-fd-muted-foreground); }
-.site-index h2 { font-size: 1.25rem; font-weight: 650; margin-bottom: .75rem; }
-.project-list { display: grid; gap: .625rem; }
-.project-card {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem;
-  padding: 1rem; background: var(--color-fd-card); border-radius: 8px; box-shadow: var(--site-shadow);
-  transition: background-color 120ms, box-shadow 120ms;
-}
-.project-card:hover { background: var(--color-fd-accent); box-shadow: var(--site-shadow-hover); }
-.project-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 8px; background: var(--color-fd-background); color: var(--color-fd-primary); }
-.project-icon svg { width: 1.25rem; height: 1.25rem; }
-.project-title { display: block; font-weight: 650; overflow-wrap: anywhere; }
-.project-description { display: block; font-size: .9375rem; color: var(--color-fd-muted-foreground); }
-.project-arrow { width: 1.125rem; height: 1.125rem; color: var(--color-fd-primary); }
-.locale-link, .repository-link { display: inline-flex; align-items: center; gap: .375rem; padding: .375rem .5rem; border-radius: 6px; font-size: .875rem; }
-.locale-link { flex-wrap: wrap; }
-.repository-link { color: var(--color-fd-primary); }
-.locale-link:hover, .repository-link:hover { background: var(--color-fd-accent); }
-.locale-note { font-size: .75rem; color: var(--color-fd-muted-foreground); }
-.guide-empty { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; padding: 1rem; border-radius: 8px; background: var(--color-fd-muted); color: var(--color-fd-muted-foreground); }
-.guide-empty svg { flex-shrink: 0; color: var(--color-fd-primary); }
-@media (max-width: 40rem) { .site-index { padding: 2.5rem 1rem; } .project-card { gap: .625rem; padding: .75rem; } .index-heading h1 { font-size: 1.875rem; } }
-@media (prefers-reduced-motion: reduce) { .project-card { transition: none; } }

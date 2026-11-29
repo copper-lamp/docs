@@ -6,7 +6,7 @@ import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { defineI18nUI } from 'fumadocs-ui/i18n';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { Provider } from '@/components/provider';
-import { ProjectIcon } from '@/components/project-index';
+import { ProjectIcon } from '@/components/project-icon';
 import { i18n, publishedPages } from '@/lib/source';
 import { absoluteUrl, alternateLocale, copy, guidesPath, localizedPath, organization, projects, type Locale } from '@/lib/site';
 
@@ -64,7 +64,7 @@ export function pageMetadata(locale: Locale, path: string, alternatePath: string
 
 const localeNames = { 'en-US': 'English', 'zh-CN': '简体中文' } as const;
 
-export function siteNavigation(locale: Locale, alternatePath: string, translated = true): BaseLayoutProps {
+export function siteNavigation(locale: Locale, alternatePath: string, translated = true, withMenu = true): BaseLayoutProps {
   const t = copy[locale];
   const other = alternateLocale(locale);
   return {
@@ -74,23 +74,29 @@ export function siteNavigation(locale: Locale, alternatePath: string, translated
       title: <><LibraryBig aria-hidden="true" size={19} className="text-fd-primary" /> {t.site}</>,
     },
     links: [
-      { text: t.home, url: localizedPath(locale) },
-      {
-        type: 'menu', text: t.docs, url: guidesPath(locale), active: 'nested-url', icon: <BookOpen />,
-        items: projects.map((project) => ({
-          text: t.projects[project.slug].title,
-          description: t.projects[project.slug].description,
-          url: guidesPath(locale, [project.slug]),
-          active: 'nested-url',
-          icon: <ProjectIcon slug={project.slug} />,
-        })),
-      },
+      ...(withMenu
+        ? [{
+            type: 'menu' as const, text: t.docs, url: guidesPath(locale), active: 'nested-url' as const, icon: <BookOpen />,
+            items: projects.map((project) => ({
+              text: t.projects[project.slug].title,
+              description: t.projects[project.slug].description,
+              url: guidesPath(locale, [project.slug]),
+              active: 'nested-url' as const,
+              icon: <ProjectIcon slug={project.slug} />,
+            })),
+          }]
+        : []),
       {
         type: 'custom', secondary: true,
         children: (
-          <Link className="locale-link" href={alternatePath} lang={other} hrefLang={other}>
+          <Link
+            className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
+            href={alternatePath}
+            lang={other}
+            hrefLang={other}
+          >
             <Languages aria-hidden="true" size={16} /> {localeNames[other]}
-            {!translated && <span className="locale-note" lang={locale}>({t.missingTranslation})</span>}
+            {!translated && <span className="text-xs text-fd-muted-foreground" lang={locale}>({t.missingTranslation})</span>}
           </Link>
         ),
       },

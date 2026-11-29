@@ -17,18 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-          cache: npm
+          cache: pnpm
       - uses: actions/configure-pages@v5
         id: pages
-      - run: npm ci
-      - run: npm run types:check
-      - run: npm run build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run types:check
+      - run: pnpm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - run: npm run test:export
+      - run: pnpm run test:export
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v4
