@@ -3,6 +3,16 @@
 @import 'fumadocs-ui/css/vitepress.css';
 @import 'fumadocs-ui/css/preset.css';
 
+/*
+ * VitePress 主题的深色品牌色是淡紫 hsl(234, 100%, 83%)（#a8b1ff），本站要求蓝色，
+ * 因此只覆盖深色主题的品牌色与焦点环；浅色品牌色 #3451b2 本身已是蓝色，
+ * 字体、间距、圆角、阴影等其余令牌全部沿用官方主题。
+ */
+.dark {
+  --color-fd-primary: #6ea8fe;
+  --color-fd-ring: #6ea8fe;
+}
+
 html {
   scrollbar-gutter: stable;
 }

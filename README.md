@@ -20,7 +20,7 @@ GitHub Actions supplies `NEXT_PUBLIC_BASE_PATH` from Pages, normally `/docs`. To
 
 ## Interface
 
-The interface is the stock Fumadocs UI: guides render in the official Glass layout (`fumadocs-ui/layouts/glass`) and the theme is the official VitePress theme. `app/global.css` only imports `fumadocs-ui/css/generated/glass.css`, `fumadocs-ui/css/vitepress.css` and `fumadocs-ui/css/preset.css`; do not add a custom palette, component styles, or borders. The homepage project index is plain Tailwind utilities over the theme's `fd-*` tokens.
+The interface is the stock Fumadocs UI: guides render in the official Glass layout (`fumadocs-ui/layouts/glass`) and the theme is the official VitePress theme. `app/global.css` imports `fumadocs-ui/css/generated/glass.css`, `fumadocs-ui/css/vitepress.css` and `fumadocs-ui/css/preset.css`, then overrides only the dark brand color: VitePress ships `#a8b1ff`, which reads as purple, so `.dark` sets `--color-fd-primary` and `--color-fd-ring` to `#6ea8fe`. Light mode keeps the official `#3451b2`. Do not add any other palette, component styles, or borders. The homepage project index is plain Tailwind utilities over the theme's `fd-*` tokens.
 
 ## Content source
 
