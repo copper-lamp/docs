@@ -1,8 +1,44 @@
 ---
-title: "Install the launcher"
-description: "Download the installer, install the app, and choose where it keeps its data."
+title: 'Install the launcher'
+description: 'Download the installer, install the app, and choose where it keeps its data.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
+CopperGolem 0.0.5 is a beta build, published as a pre-release. It installs as an ordinary desktop app and keeps its own data folder. Nothing gets written into the official Minecraft installation.
+
+This page covers 64-bit Windows 10 and Windows 11. You need an internet connection and permission to install software on the PC.
+
+## Download the installer
+
+1. Open the [Releases page](https://github.com/copper-lamp/CopperGolemLauncher/releases). The newest entry is marked **Pre-release**. That label is expected for 0.0.5.
+2. Under **Assets**, download **CopperGolem_0.0.5_x64-setup.exe**. It is about 6 MB. The `.msi` file beside it installs the same app, and that is the one to take if software reaches your PC through Group Policy or Intune.
+3. Run the downloaded file.
+
+<Callout type="warn" title="If Windows holds the file back">
+Builds are not code-signed yet, so SmartScreen may open **Windows protected your PC** the first time you run the setup file. Click **More info**, then **Run anyway**. Do that only for a file you downloaded from the Releases page above.
 </Callout>
+
+4. Finish the wizard. If it asks where to put the program, the default location is fine.
+5. Start CopperGolem from the Start menu, or leave the launch option ticked on the last wizard page.
+
+The first window runs a short setup guide: what the launcher does, the appearance (dark, light, or follow system), the folder for game versions, and an optional check for extensions. You can leave it at any point and change every choice there later in Settings.
+
+The interface is drawn with Microsoft Edge WebView2, which ships with Windows 10 and 11. On a machine where it was removed, the installer downloads it. If that download is blocked, install the Evergreen WebView2 Runtime from Microsoft, then run the setup file again.
+
+## Where the files go
+
+Everything starts under `%APPDATA%\com.copperlamp.coppergolem`. Paste that path into the Explorer address bar to open it.
+
+- `data` holds the database, logs, modules, and game versions.
+- `cache` holds temporary download and unpack files.
+
+The setup guide can put game versions and downloads on another drive, and the storage section of Settings does the same later. Move them before the folder grows past a few tens of gigabytes.
+
+## Uninstall
+
+Open **Settings** → **Apps** → **Installed apps**, find CopperGolem, and choose Uninstall. The uninstaller removes the program and the injected client files kept under its data folder. Game versions, instances, settings, and logs stay, so a reinstall picks up where you left off. Delete that data folder yourself if you want the launcher gone completely.
+
+## Related
+
+- [First launch](../first-launch/)
+- [Sign in](../../account/sign-in/)
+- [What CopperGolem is](../what-is/)

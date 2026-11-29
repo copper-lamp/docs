@@ -1,8 +1,71 @@
 ---
-title: "Store entitlement check fails"
-description: "What to do when the launcher cannot confirm your Microsoft Store license."
+title: 'Store entitlement check fails'
+description: 'What to do when the launcher cannot confirm your Microsoft Store license.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+An install stops at **Requesting Store authorization**, or ends with one of these messages:
+
+- **Microsoft Store authorization is required. Sign in and retry**
+- **Store authorization failed. Verify this account owns the game and retry**
+- **This version requires a Store license to extract**
+- **Authorization failed. Verify this account owns the Store version of Minecraft**
+
+A dialog titled **Microsoft Store device limit reached** belongs to the same family of problem.
+
+The download is fine. The Microsoft Store would not issue a content key for this package, and what it is unhappy about is the account or the device.
+
+## Why a key is needed
+
+Microsoft Store packages for Minecraft ship encrypted. Unpacking one takes a content key, which the Store releases per account and per device. The launcher asks for that key at the start of an install and unpacks with it; it never makes a key up. When the Store refuses, the install has no way to read the files.
+
+Packages without an encrypted area need no key. For those the authorization step passes in a second and none of the messages above appear.
+
+## Work through these in order
+
+### 1. Is anyone signed in?
+
+The account panel in the top right says **Not signed in** when nobody is. [Sign in](../../account/sign-in/), then retry the install.
+
+### 2. Is it the owning account?
+
+A Store license belongs to the account that bought the game. Compare the gamertag in the panel with the account that owns Minecraft on the Microsoft Store. Family sharing does not hand the launcher a key for someone else's package, and a work account that looks similar is still a different account.
+
+### 3. Is the device limit full?
+
+When the dialog **Microsoft Store device limit reached** appears, the Store answered with error 501. That is Microsoft's cap on how many devices may hold a Store license for the game, and an Xbox sign-in does not reserve a slot for you.
+
+1. Click **Open Microsoft devices** in the dialog, or open [account.microsoft.com/devices](https://account.microsoft.com/devices) yourself.
+2. Check that the account at the top of that page is the one you signed in with.
+3. Remove a device you no longer play on.
+4. Come back and press **Retry** in the launcher.
+
+Removal happens on Microsoft's site. The launcher cannot unbind a device for you, and a freed slot is not always usable the same minute. If the retry fails, wait a while and try once more.
+
+### 4. Sign in again
+
+Click **Sign in again with Microsoft** in the account panel. That asks Windows for a fresh account ticket; a stale ticket can cause a refusal even on an account that owns the game. Retry the install afterwards.
+
+### 5. Could the network be in the way?
+
+These requests are ordinary network calls. A VPN, a proxy, or a firewall that inspects traffic can block them. Try another connection, or turn the VPN off for one attempt.
+
+## If none of it helps
+
+Keep the exact wording of the message. If the device dialog is open, press **Copy diagnostics** and keep that text too.
+
+Then [open an issue](https://github.com/copper-lamp/CopperGolemLauncher/issues) with:
+
+- the launcher version (0.0.5, shown in Settings → About)
+- your Windows version
+- the message, copied verbatim
+- the diagnostics text, if you have one
+
+Your gamertag is safe to include in a report. A password or an account token is not.
+
+One thing the launcher cannot fix: installing a Store package for an account that does not own it. A copy passed on from another account has no key the launcher could obtain.
+
+## Related
+
+- [Sign in](../../account/sign-in/)
+- [Do I need a license?](../do-i-need-a-license/)
+- [Install the launcher](../../getting-started/install/)

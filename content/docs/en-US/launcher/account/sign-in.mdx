@@ -1,8 +1,52 @@
 ---
-title: "Sign in"
-description: "Sign in with a Microsoft account and understand what the launcher stores locally."
+title: 'Sign in'
+description: 'Sign in with a Microsoft account and understand what the launcher stores locally.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+Sign in with the Microsoft account that owns Minecraft: Bedrock Edition. On Windows the launcher reuses the account Windows already has, so the password is typed into a Windows window, never into CopperGolem.
+
+This page covers 0.0.5 on Windows 10 and 11. You need the launcher installed.
+
+## Sign in
+
+1. Click the account button in the top right corner. It reads **Sign in**.
+2. In the panel, click **Sign in**. The lines above it, **Not signed in** and **Sign in with Microsoft (Xbox)**, describe the current state and what the button will do.
+3. A Microsoft sign-in window opens on top of the launcher. Pick the account, or add it if it is not listed.
+4. Wait for that window to close. The avatar shows a spinner while the launcher reads your Xbox profile.
+5. The button now shows your gamertag, and **Signed in with Microsoft (Xbox)** appears in the corner for a few seconds.
+
+The small dot beside the account button reports the network state only. A lit dot means the adapter is up; it does not promise that Microsoft can be reached.
+
+## If the window does not open
+
+Windows shows that account window itself. If it fails to appear, the launcher puts a failure message in the corner and leaves the button as it was. Check the network and click **Sign in** again. Nothing is left half-signed-in, so a retry is safe.
+
+If Windows has no Microsoft account stored, that window offers to add one. A work or school account works the same way, but the game has to be owned by whichever account you pick.
+
+## What signing in is for
+
+Installing a version from a Microsoft Store package needs a content key, and the Store decides who gets one based on the signed-in account. A signed-in launcher is what makes that request possible. If the Store refuses, the messages are covered in [Store entitlement check fails](../../troubleshooting/entitlement-fails/).
+
+The game signs in with the same Xbox identity. Windows keeps that identity in its own account store, so refreshing it here means a launched game does not ask for the password again.
+
+Each instance also records the account that installed it, and the launcher uses that record to keep profile data with the right account.
+
+## Switching accounts
+
+The panel has two more buttons. **Sign in again with Microsoft** repeats the Windows sign-in without signing out first, which is the one to use after a password change or when the Store keeps refusing a license. **Sign out** clears the launcher's record of you.
+
+Signing out here does not sign you out of Windows, the Microsoft Store, or the game. It removes your gamertag, Xbox user ID, and avatar from the launcher.
+
+After a switch, an instance installed by the previous account no longer matches. Launching it shows **Account mismatch: please sign in again with the account that owns this instance.** The launcher withholds the sign-in data that belonged to the other account, and the game may then stall on its own sign-in screen. Sign in with the owning account, or reinstall the instance under the new one.
+
+## What stays on the PC
+
+The launcher keeps your gamertag, your Xbox user ID, and the URL of your avatar in its local database. On Windows it also keeps a reference to the Windows account it signed in with, so the account can be reused without another prompt.
+
+It does not keep your password. Windows holds the credentials, and the launcher only asks Windows for a token.
+
+## Related
+
+- [Store entitlement check fails](../../troubleshooting/entitlement-fails/)
+- [Do I need a license?](../../troubleshooting/do-i-need-a-license/)
+- [Install the launcher](../../getting-started/install/)
