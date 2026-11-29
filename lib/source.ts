@@ -7,7 +7,7 @@ import { defaultLocale, guidesPath, locales, projects, type Locale } from './sit
 export const i18n = defineI18n({
   defaultLanguage: defaultLocale,
   languages: [...locales],
-  parser: 'dir',
+  parser: 'none',
   hideLocale: 'default-locale',
   fallbackLanguage: null,
 });
@@ -33,8 +33,17 @@ for (const file of content.files) {
   }
 }
 
-export const source = loader({
-  baseUrl: '/guides', source: content, i18n,
+// Keep the locale on each file, not in the virtual path used by relative links.
+const localizedContent: typeof content = {
+  ...content,
+  files: content.files.map((file) => {
+    const [locale, ...parts] = file.path.split('/');
+    return { ...file, locale, path: parts.join('/') };
+  }),
+};
+
+export const source = loader(localizedContent, {
+  baseUrl: '/guides', i18n,
   url: (slugs, locale) => guidesPath(locale === 'zh-CN' ? locale : defaultLocale, slugs),
 });
 
