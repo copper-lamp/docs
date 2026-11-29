@@ -1,8 +1,65 @@
 ---
-title: "Where content comes from"
-description: "Browse and download mods, resource packs, and worlds from the sources the launcher supports."
+title: 'Where content comes from'
+description: 'The sources behind the content market, what each content type installs, and where the files land.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+**Content Market** in the left navigation lists add-ons, maps, texture packs, shaders, and mods from three sources. The list is fetched from the network on first open; **Refresh** pulls it again.
+
+Content is installed into an instance, not into a shared folder. Without a usable instance, a download still completes, but the launcher warns that it will not appear in the game.
+
+## Sources
+
+Each item shows its source badge and filter:
+
+- **CurseForge** covers behavior packs, texture packs, maps, and most add-ons.
+- **bedrinth** (shown as **LIP**) covers LeviLamina mods.
+- **Android Mods (.so)** covers native mods for the Android build.
+
+The **Source** filter narrows the list to one of them.
+
+## Content types
+
+The **Type** filter and the cards use these types:
+
+- **Behavior Pack**, shown as **Addon** on cards.
+- **Texture Pack**.
+- **Maps**.
+- **Shader**, shown as **Arke** on cards.
+- **LL Mod**, also shown as **LeviLamina**.
+
+An item can carry a release channel badge as well: **Release**, **Beta**, or **Alpha**.
+
+## Finding something
+
+The toolbar has **Find what you are looking for**, **Filters**, **Sort by**, and paging controls.
+
+**Filters** can combine source, type, game version, and tag. Tags are numerous and come from the source, for example **Optimization**, **Adventure**, **Vanilla+**, or **3D Packs**. **Reset** clears everything and the toolbar shows how many filters are active.
+
+**Sort by** offers downloads high to low, downloads low to high, name A to Z, and recently updated.
+
+Each card shows the author, the latest version, the compatible game version, and a download count. A **Preview** badge marks items whose game version support is still being checked.
+
+## The details page
+
+Clicking a card opens the detail page. It carries the README, the full version list with sizes and release types, the supported game versions, and the project page link.
+
+Dependencies are listed with **Required** or **Optional** beside them. A dependency is not installed automatically; the page tells you what the item needs so you can install it yourself.
+
+## Installing into an instance
+
+**Download** saves the package. When a target instance exists, the launcher offers to install the content into it and asks for confirmation, naming the item and the folder.
+
+What happens next depends on the type:
+
+- Behavior packs, texture packs, and maps are unpacked into the instance's content folders and appear in **Manage content**.
+- LeviLamina mods go through lipd, which needs lip and the .NET 10 runtime. Without them the page reports that lipd was not detected.
+- Android mods are placed in the instance's mods directory and load when the instance launches in Modded mode.
+- Shader packs need Arke inside the instance. The launcher points at the expected folder and offers **Install Arke**; **Download anyway** keeps the file without Arke, and the pack will not load.
+
+If no instance is available, the page says the content will be downloaded to the fallback folder and **NOT** installed into the game. Set a fallback folder in **Settings** → **General**, or install an instance first and download again.
+
+## Related
+
+- [Manage content in an instance](../../games/instances/)
+- [Content install problems](../../troubleshooting/content-timeout/)
+- [Sign in](../../account/sign-in/)

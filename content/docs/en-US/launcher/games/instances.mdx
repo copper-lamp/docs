@@ -1,8 +1,62 @@
 ---
-title: "Instances"
-description: "How instances keep versions, worlds, and content separate, and when to create another one."
+title: 'Manage instances'
+description: 'What an instance holds, how the three modes differ, and what each setting changes.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+An instance is one installed copy of a game version with its own folder. Worlds, packs, mods, native modules, and settings live inside that folder. Isolation is always on: the launcher does not read from or write to a shared Minecraft directory.
+
+You can keep several instances of the same version. One can run vanilla, another can carry a modded loader, and a third can load a client DLL. They do not see each other's worlds.
+
+## The three modes
+
+Every instance is in one mode. The switch sits in the instance settings.
+
+- **Vanilla** launches the game with no loader injection and no third-party client.
+- **Modded** injects LeviLamina into the game process at launch. If no loader is installed, the mode explains that mods will not be read, and offers **Install** next to **LeviLamina version**.
+- **Client** preloads a chosen client DLL. The DLL comes from **Manage client**; if none is selected, the hint says so.
+
+Switching modes is immediate for the next launch. A running game keeps the mode it started with.
+
+## What the instance settings contain
+
+Open **Version settings** from the card, or **Edit instance**, and the same pages are there.
+
+**Cover and name.** Clicking the cover opens the cover editor; uploads are cropped to a 256 by 256 square. **Version name** is what the Play page shows. **Rename** on the card does the same thing.
+
+**Folder shortcuts.** **Version folder**, **Mods folder**, **Worlds folder**, and **Screenshots folder** open in Explorer. The screenshots entry reports **No screenshots folder was found. Save a screenshot in the game first** until the game creates one.
+
+**Loader.** The installed LeviLamina version appears under **Loader**, with **Install** or **Update** beside it. Installation needs lipd and the .NET 10 runtime; without them the launcher says the loader cannot be installed.
+
+**Editor mode.** Available only on game versions that support it. Others show **This game version has no editor mode**.
+
+**Debug console.** Starts the game with a console subsystem so crash output stays visible. It applies from the next launch.
+
+**Game file and injection.** Shows whether the launch file has been patched for isolation and the loader. Buttons restore the original game file or delete the kept backup. **Restore version** does the same from the action list, and warns that isolation and loader injection will be reapplied on the next launch.
+
+**Preloaded native modules.** A count of modules injected at launch, or a note that an external preloader owns them.
+
+## Content, mods, and clients
+
+Three separate managers sit behind the instance:
+
+- **Manage content** lists resource packs, behavior packs, worlds, templates, and screenshots. Items can be enabled, disabled, or removed, and removed content goes out of the instance folder.
+- **Manage mods** lists mod files with enabled state, a manifest editor, ZIP and DLL import, and a bulk update action for mods that came from the catalog.
+- **Manage native modules** lists injected native modules with the same enable, disable, and remove controls.
+- **Manage client** imports a client DLL, switches the DLL used by the instance, and sets the injection delay. It only appears on Windows, because client injection has no meaning on other platforms.
+
+## Touch controls
+
+**Touch controls** edits the on-screen control layer. It applies to Android instances only: a desktop instance has no game Activity, so there are no in-game controls to draw. The page explains that instead of hiding itself.
+
+## Delete an instance
+
+**Delete instance** removes the version folder, including worlds, packs, and mods. The confirmation spells this out: **Delete version "My World"? This cannot be undone.**
+
+A running game blocks deletion with **Game is running, cannot delete**. Quit the game first.
+
+## Related
+
+- [Download a game version](../download/)
+- [Install a version as an instance](../install/)
+- [Launch a game](../launch/)
+- [Settings and data](../../settings/general/)

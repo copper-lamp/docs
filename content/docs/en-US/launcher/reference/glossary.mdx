@@ -1,8 +1,60 @@
 ---
-title: "Glossary"
-description: "The exact meaning of version, instance, content, module, and modpack."
+title: 'Glossary'
+description: 'The terms the launcher and these guides use, in plain words.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+Most terms here come from the launcher itself; a few come from Minecraft and its modding scene. The list is alphabetical.
+
+**Arke.** A shader loader for Bedrock Edition. Shader packs from the content market need Arke inside the instance, otherwise the pack is downloaded but never loaded.
+
+**Behavior pack.** A pack that adds or changes game behavior: entities, items, blocks, loot, scripts. The content market labels these **Addon**.
+
+**bedrinth.** The catalog the launcher uses for LeviLamina mods. It appears as **LIP** in the filters.
+
+**Cache.** Files the launcher can rebuild: manifests, indexes, loader components, translations. Deleting them is safe; the next launch or download recreates what it needs.
+
+**Client.** A third-party DLL loaded into the game process, usually to add features the game does not have. Clients are per instance and Windows only.
+
+**Client mode.** An instance mode that preloads a client DLL. Without a selected client, the mode is on but nothing is injected.
+
+**CurseForge.** A content catalog. The launcher uses it for behavior packs, texture packs, maps, and add-ons.
+
+**Device slot.** One of the limited number of devices a Microsoft account may use for Store content. Running out produces error 501; the launcher cannot free a slot for you.
+
+**Entitlement.** The right to use Store content, tied to the Microsoft account that owns the game. A download without entitlement fails even when the account is signed in.
+
+**Fallback folder.** Where content goes when no instance is available. Content downloaded there is not installed into any game.
+
+**Injection.** Patching the game's launch file so the loader or a client is loaded when the game starts. The original file is backed up, and **Restore version** puts it back.
+
+**Instance.** One installed copy of a game version with its own folder, worlds, packs, mods, and settings. Instances are isolated from each other.
+
+**Isolation.** The rule that an instance writes only inside its own folder. It is always on and cannot be switched off.
+
+**LeviLamina.** The mod loader for Bedrock Edition, usually shortened to LL. Mods load only in **Modded** mode with a LeviLamina version installed.
+
+**lip and lipd.** The package tool and its background daemon used to install LeviLamina mods. Both need the .NET 10 runtime; without them the content market can still download mods but cannot install them into an instance.
+
+**Modded mode.** An instance mode that injects LeviLamina at launch. Mods are read by the loader inside the instance.
+
+**Native module.** A compiled module the launcher preloads into the game process. Managed per instance, separate from loader mods.
+
+**Pre-release.** A release published before it is considered stable. The 0.0.5 beta is one. It is visible only on the **Beta** update channel.
+
+**Resource pack.** A pack that changes textures, models, sounds, and UI. The content market labels these **Texture Pack**.
+
+**Shader pack.** A pack that changes lighting and rendering. Requires Arke; see above.
+
+**Simple and Default mode.** The two layouts of the Play page. **Default** is still under development and adds pinned worlds and servers; **Simple** is the stable one.
+
+**Vanilla mode.** An instance mode with no loader injection and no client. The game runs as shipped.
+
+**Version.** A specific game build, such as 1.21.130.22, in either **Release** or **Preview** form. Installing a version creates an instance.
+
+**XUID.** The numeric identifier of an Xbox account. The launcher stores it with the gamertag to tell accounts apart.
+
+## Related
+
+- [Download a game version](../../games/download/)
+- [Manage instances](../../games/instances/)
+- [Where content comes from](../../content/downloads/)

@@ -1,8 +1,60 @@
 ---
-title: "Download a game version"
-description: "Pick a Minecraft version and download the files the launcher needs."
+title: 'Download a game version'
+description: 'Find a Bedrock version, pick a loader or client, and send it to the download queue.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+**Game Installation** lists every version the launcher can install, from the newest release to older builds. Each download becomes an isolated instance, so nothing you install here changes an existing one.
+
+You need an internet connection. Versions that come from the Microsoft Store also need a signed-in Microsoft account that owns Minecraft: Bedrock Edition; other versions download without it.
+
+## Find the version you want
+
+The page opens on **Latest Versions**, with a **Latest Release** and a **Latest Preview** card. Below that, **All Versions** shows the full list with a count.
+
+Two tools narrow the list:
+
+- **Search version** matches the version number as you type. An empty result shows **No matching version**.
+- **Filter** switches between **All versions**, **With loader**, and **Without loader**. The last two keep only versions that LeviLamina publishes a loader for, or only those that do not have one.
+
+Each card shows its type (**Release** or **Preview**) and a status badge: **Latest**, **Downloaded**, or **Installed**.
+
+## Choose a loader and a client
+
+Two dropdowns sit above the version list. Both are optional.
+
+**Loader** selects a LeviLamina build to install alongside the game. It shows **No loader** when you want a vanilla instance, and **No compatible LeviLamina for this version** when the loader has no build for the selected version. If lipd is not installed, the page says so: the game installs normally, but the loader cannot be added until lip and the .NET 10 runtime are present.
+
+**Client** selects a third-party client DLL for the instance. **No client available** means nothing has been imported yet; clients are managed per instance on the Play page.
+
+You can change both after installation. The loader is installed or updated from the version details page, and the client from the instance's settings.
+
+## Start the download
+
+Click **Download** on a card or on the details page. The launcher adds the job to the queue and shows a toast: **Added to the download queue, see Downloads for progress**. You can keep browsing while it runs.
+
+A job moves through these states: **Queued**, **Downloading**, **Verifying**, **Extracting**, **Installed**. A failure stops at **Failed** and keeps a **Retry** button.
+
+Once a version is installed, its card shows **Installed**, and the button becomes **Re-download**. Re-downloading fetches the package again; the launcher reuses a local package when it still has one.
+
+## The version details page
+
+Clicking a card opens **Version Details**. It shows the game version, type, package size, and MD5, plus the controls for installing a loader. This is also where a loader can be updated after the instance exists.
+
+## When a download does not start
+
+The launcher reports the reason on the card instead of failing silently:
+
+- **Failed to fetch version list, check your network and retry** means the manifest request did not complete. Refresh the page or check the connection.
+- **No download link available for this version** means the version exists but has no package URL.
+- **This version is already installed** means the instance exists; install the same version again only if you want a second isolated copy.
+- **Microsoft Store authorization is required. Sign in and retry** and **Store authorization failed** point at the account. Sign in with the account that owns the game.
+- **Download verification failed** means the package did not match its MD5. Retry the download.
+
+If the message mentions device slot 501, Microsoft refused the content license. [Microsoft Store device limit](../../troubleshooting/entitlement-fails/) explains the removal steps.
+
+## Related
+
+- [Install a version as an instance](../install/)
+- [Launch a game](../launch/)
+- [Sign in](../../account/sign-in/)
+- [Microsoft Store device limit](../../troubleshooting/entitlement-fails/)

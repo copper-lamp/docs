@@ -1,8 +1,52 @@
 ---
-title: "The launcher will not update"
-description: "Recover from an update that downloads but never finishes."
+title: 'The launcher cannot update'
+description: 'What each update failure means, the order to try fixes in, and when to reinstall by hand.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+An update can fail at three different points: the check, the download, or the install. The message names the point, and that decides what to try.
+
+## What you see
+
+- An update badge that reads **Update check failed, click to retry**.
+- A dialog titled **Update failed** with a body such as **Could not reach the update server. Check your network and retry.**
+- A notice that a new version is out but the automatic download did not succeed.
+- No update badge at all, while the release page clearly lists a newer version.
+
+## What it means
+
+**Could not reach the update server** means the request to GitHub did not complete. The launcher never got an answer.
+
+**This release has no package for your platform** means the release exists, but it has no installer for this PC. That is a release problem, not a connection problem.
+
+**The package download failed** means the check succeeded and the download did not. Partial files are cleaned up; retrying starts the download again.
+
+An update badge that never appears while the release page shows a newer prerelease usually means the channel is set to **Stable**, which ignores prereleases.
+
+## Fixes, easiest first
+
+1. Click the badge, or **Check for updates** in **Settings** → **About**. A manual check reports the exact reason instead of staying silent.
+2. Check the connection. If the PC reaches GitHub in a browser, retry once; transient requests do fail.
+3. If a proxy or VPN is in use, turn it off for one attempt. The updater uses the system proxy settings; a proxy that breaks TLS produces a network failure.
+4. Open the release page and download the installer by hand. The release page is the fallback that works whenever the check itself is broken.
+5. Check **Update channel** in **Settings** → **About**. On **Stable**, switch to **Beta** during the beta period to see prereleases.
+6. Restart the launcher and check again. A check that ran while the app was starting can block a retry until the next start.
+7. If the install step fails rather than the download, close the launcher fully, including the tray icon, then run the downloaded installer.
+
+## If the download keeps failing
+
+The package is a few megabytes, so a failing download is rarely a size problem. Antivirus software that scans downloads can hold the file and make the updater time out; the same software can also quarantine the installer. [Antivirus interference](../antivirus/) covers what to allowlist.
+
+Corporate networks that block GitHub releases need a different route: download the installer on another machine and copy it over. The launcher cannot fetch from a mirror.
+
+## What the launcher cannot do
+
+It cannot force a release to publish a package, it cannot bypass a network that blocks GitHub, and it cannot install over a running instance of itself. Those three cases end with a manual download and install.
+
+When reporting the failure, include the exact message, the version from **Settings** → **About**, and the log from Storage. [Startup diagnostics and logs](../../reference/logs/) explains where the log is.
+
+## Related
+
+- [Update the launcher](../../settings/updates/)
+- [Antivirus interference](../antivirus/)
+- [Startup diagnostics and logs](../../reference/logs/)
+- [Install the launcher](../../getting-started/install/)

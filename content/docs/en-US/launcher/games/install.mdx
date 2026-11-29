@@ -1,8 +1,57 @@
 ---
-title: "Install a version"
-description: "Install a version into an instance, and repair it without deleting your data."
+title: 'Install a version as an instance'
+description: 'Name the instance, follow the download queue, and fix the errors that can stop an install.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+Every installed version becomes its own instance. The same game version can be installed any number of times, and each copy keeps its own worlds, packs, modules, and launch settings.
+
+Installing needs a completed download. If the package is still on its way, the launcher queues the request and creates the instance when the files are ready.
+
+## Name the instance
+
+Clicking **Download** opens **Name the instance**. The dialog explains the rule: the same version can be installed many times, and each install becomes an isolated instance.
+
+The name becomes the folder name, so it is checked while you type:
+
+- It cannot be empty, and it is limited to 64 characters.
+- It cannot end with a dot or a space.
+- It cannot contain `< > : " / \ | ? *` or control characters.
+- It cannot be a reserved device name such as `CON` or `NUL`.
+- It must not match an instance that already exists.
+
+A green line reads **Instance name is available** when the name passes. Otherwise the dialog names the exact reason, for example **An instance with this name already exists, choose another**.
+
+## Watch the install
+
+After confirming, the job appears on the **Downloads** page. It reports **Queued**, **Downloading**, **Verifying**, and **Extracting** in turn. Verification compares the package against its MD5 before anything is written into the instance folder.
+
+When the job finishes, a toast reads **Instance My World installed**, using the name you chose, and the new card shows up on the Play page. You can close the launcher while a download runs; an interrupted job resumes the next time the launcher starts.
+
+## Errors you may see
+
+Most failures are reported on the job itself:
+
+- **This version is already installed**: an instance with this version already exists. Use it, or install a second copy with a different instance name.
+- **Failed to fetch version list, check your network and retry**: the launcher could not reach the manifest. Check the connection, then retry.
+- **Download verification failed, please retry**: the package did not match its MD5. Retry the download.
+- **Microsoft Store authorization is required. Sign in and retry**: the version needs a signed-in Microsoft account. The same applies to **Store authorization failed. Verify this account owns the game and retry**.
+- **Extraction errors**: a message such as **Failed to parse game package** or **Invalid output directory** means the package or the target folder is unusable. Delete the failed job, check free space, and retry.
+
+If the message mentions device slot 501, the account has no free Microsoft Store device slot. [Microsoft Store device limit](../../troubleshooting/entitlement-fails/) walks through fixing that; the launcher cannot unlink devices for you.
+
+## Android packages
+
+The Android build also installs from an APK. **Import APK** copies the package into the launcher's storage, verifies it, and extracts the instance. The name field there keeps only letters, digits, dots, dashes, and underscores. The desktop build does not use this path.
+
+## After the install
+
+The instance card has **Play**, **Version settings**, **Rename**, and **Delete**. Deleting removes the instance folder and everything in it, including worlds and packs, and the confirmation says so. A running game blocks deletion with **Game is running, cannot delete**.
+
+Next: [Launch a game](../launch/) or read about [instances](../instances/).
+
+## Related
+
+- [Download a game version](../download/)
+- [Launch a game](../launch/)
+- [Manage instances](../instances/)
+- [Microsoft Store device limit](../../troubleshooting/entitlement-fails/)

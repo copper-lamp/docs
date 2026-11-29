@@ -1,8 +1,58 @@
 ---
-title: "First launch"
-description: "What happens the first time you open the launcher, and the choices it asks you to make."
+title: 'First launch'
+description: 'What the setup guide asks, what the Play page shows, and the first things worth doing.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+The first window opens a short setup guide, then lands on the Play page. CopperGolem keeps its own database, cache, and game versions in a folder of its choosing. It does not write into an existing Minecraft installation, and it does not need the official launcher to be open.
+
+This page covers the 0.0.5 beta on 64-bit Windows 10 and Windows 11. You need the launcher installed and an internet connection.
+
+## The setup guide
+
+The guide walks through a few pages and lets you skip any of them:
+
+- A short summary of what the launcher does.
+- Appearance: **Dark**, **Light**, or **Follow system**.
+- The folder for game versions. Leave the default unless the system drive is short on space.
+- An optional check for installed extensions.
+
+Every choice here can be changed later in Settings. If the guide is dismissed, the launcher still works; it just keeps the defaults.
+
+## The Play page
+
+The left navigation has four entries: **Play**, **Game Installation**, **Content Market**, and **Settings**. Play is the home page.
+
+On a fresh install there are no versions yet, so the page shows **No versions installed yet. Install one from the Game Installation module** and a **Go to Game Installation** button. That is the expected state, not an error.
+
+The page also has a **Simple** and a **Default** switch above the version list. Default mode is still under development: it adds pinned worlds and servers and its own launch card. Simple mode is the one to use for now.
+
+## Sign in
+
+The button in the upper right opens the account panel. Signing in with a Microsoft account is optional for playing, but versions and content that come from the Microsoft Store need an account that owns Minecraft: Bedrock Edition. The launcher stores the gamertag, XUID, and avatar reference; it never stores the password.
+
+You can skip this step and come back when a download asks for authorization. [Sign in](../../account/sign-in/) covers the flow.
+
+## Install a first version
+
+1. Open **Game Installation** in the left navigation.
+2. Pick a version from **Latest Versions**, or search the full list.
+3. Choose a loader if you want mods, then click **Download**.
+4. Give the instance a name in the dialog and confirm.
+
+The download runs in the background. When it finishes, the instance appears on the Play page with a **Play** button. [Download a game version](../../games/download/) and [Install a version as an instance](../install/) go deeper.
+
+## What to change later
+
+The four settings sections you are most likely to touch first:
+
+- **Appearance** for the theme, accent color, motion speed, and language.
+- **Launch** for the default version, extra command-line arguments, and what the launcher window does while the game runs.
+- **Storage** for the game data directory and for clearing caches.
+- **About** for the version number, update checks, and the update channel.
+
+## Related
+
+- [Install the launcher](../install/)
+- [Download a game version](../../games/download/)
+- [Install a version as an instance](../../games/install/)
+- [Sign in](../../account/sign-in/)

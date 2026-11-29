@@ -1,8 +1,57 @@
 ---
-title: "Launch settings"
-description: "Choose memory, window, and launch options before the game starts."
+title: 'Launch a game'
+description: 'Start an instance, change what the launcher does around it, and pass arguments to the game.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+**Play** on an instance card starts the game. The card shows **Launching** while the process starts, then **Quit game** while it runs. **Quit game** closes the game process; if it does not exit, the launcher reports the failure instead of pretending it worked.
+
+Launching uses the instance's folder, the loader and client settings from that instance, and the launch options from Settings.
+
+## Start and stop
+
+1. Open **Play**.
+2. Find the instance and click **Play**.
+3. Wait for the game window. The card changes to **Quit game** once the process is up.
+
+Clicking **Quit game** sends a close request and waits. A toast **Game closed** confirms the exit; **Launch failed** carries the reason when the process could not start.
+
+If the game crashes at startup, turn on **Debug console** in the instance settings and launch again. The console stays open with the crash output, which is what the launcher's own log will not show.
+
+## Launch options in Settings
+
+**Settings** → **Launch** holds the options that apply to every launch:
+
+- **Default version** is the instance the content market installs into. It is synced with the version selected on the Play page, so picking an instance there changes it here.
+- **Launch arguments** appends the whole string to the game command line. Each instance can add its own arguments on top; the global string is not replaced.
+- **Environment variables** takes one `KEY=VALUE` per line. Values set on the instance win. Internal isolation variables are always set by the kernel and cannot be overridden here.
+- **After launch** decides what the launcher window does once the game window is up: **Keep window**, **Minimize to tray**, or **Hide window**.
+- **After the game exits** decides what happens when the game closes: **Leave as is**, **Show again**, or **Quit launcher**.
+
+Changing these values applies to the next launch. A game that is already running keeps what it started with.
+
+## How the game is started
+
+The launcher prepares the instance before starting the process:
+
+- The launch file is patched for isolation and, in Modded mode, for the loader.
+- The client DLL, if the instance is in Client mode, is registered for preload after the configured injection delay.
+- Native modules listed for the instance are preloaded.
+- Environment variables from Settings and from the instance are merged.
+
+The instance settings show the result under **Game file and injection**: **Injected: isolation and the loader are active** or **Not injected yet (will be injected on next launch)**. If something looks wrong, **Restore original file** resets the launch file, and the next launch patches it again.
+
+## Multiple instances
+
+Each instance launches on its own. Two instances of the same version share nothing, so you can run a vanilla copy and a modded copy side by side. The launcher tracks the process of each instance separately; **Quit game** on one card does not touch the other.
+
+## When the game does not start
+
+The toast carries the message from the launch step. The common causes are a missing game file, a loader that failed to install, a client DLL that no longer exists, or a launch argument the game rejects. The instance settings and the log in Settings → Storage are the places to check first.
+
+[Crash on launch](../../troubleshooting/crash-on-launch/) covers the longer checklist.
+
+## Related
+
+- [Manage instances](../instances/)
+- [Settings and data](../../settings/general/)
+- [Crash on launch](../../troubleshooting/crash-on-launch/)

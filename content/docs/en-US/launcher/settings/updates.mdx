@@ -1,8 +1,63 @@
 ---
-title: "Updates"
-description: "Check how the launcher updates itself, and how to recover from a failed update."
+title: 'Update the launcher'
+description: 'Check for a new release, choose the update channel, and install an update without losing settings.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+CopperGolem updates itself from GitHub Releases. An update replaces the program files and keeps game versions, instances, and settings where they are.
+
+The current version is shown in **Settings** → **About**, under **Current version**. Quote that number when reporting a problem; it is the first thing the developers ask for.
+
+## Automatic checks
+
+With **Check on startup** enabled, the launcher runs one silent check in the background after it opens. A failed check stays quiet and never blocks the interface.
+
+When a check finds a newer release, the launcher shows an update badge and starts downloading the package automatically. The badge moves through:
+
+- **Update available**, while the download starts.
+- **Downloading update**.
+- **Update ready** when the package is verified.
+- **Update check failed, click to retry** when the check itself failed.
+
+## Check by hand
+
+**Check for updates** in **Settings** → **About** queries GitHub immediately. Unlike the startup check, a manual check reports the exact reason for a failure instead of staying silent.
+
+If the answer is **You are up to date**, the version shown under **Current version** is the newest one on your channel.
+
+## Update channels
+
+**Update channel** decides which releases count as newer:
+
+- **Stable (releases only)** accepts published releases and ignores prereleases.
+- **Beta (with prereleases)** also accepts prereleases.
+
+The 0.0.5 beta is published as a prerelease, so **Beta** is the channel that sees it. Keep beta during the beta period; on stable, a prerelease build may look like the newest version even when a slightly newer beta exists.
+
+## Install an update
+
+When the download finishes, the dialog reads **Update downloaded**, with a note that the package passed verification. The button is **Update and restart**.
+
+That button needs two clicks. The first changes it to **Click again to confirm**; the second closes the launcher, applies the update, and starts the new version. **Later** closes the dialog and keeps the update ready.
+
+A running game is not closed by the update. Quit the game first if you have unsaved progress.
+
+## When an update fails
+
+Each failure has its own message:
+
+- **Could not reach the update server. Check your network and retry.** The request to GitHub did not complete.
+- **This release has no package for your platform.** The release exists but has no matching installer. Download it from the release page instead.
+- **The package download failed. You can retry.** The check worked, the download did not.
+- **A new version is out, but the automatic download did not succeed.** The startup check found a release and the silent download failed. Run a manual check to see the reason.
+
+**View release** opens the GitHub release page for the version that was found. If the launcher cannot open the page, it says so rather than failing silently.
+
+Builds are not code-signed yet, so an installer downloaded by hand can trigger SmartScreen. [Install the launcher](../../getting-started/install/) covers that prompt.
+
+[The launcher cannot update](../../troubleshooting/update-fails/) goes through the cases where the update keeps failing.
+
+## Related
+
+- [The launcher cannot update](../../troubleshooting/update-fails/)
+- [Theme and layout](../../modules/appearance/)
+- [Settings and data](../general/)

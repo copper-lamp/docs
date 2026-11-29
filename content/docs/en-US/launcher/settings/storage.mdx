@@ -1,8 +1,61 @@
 ---
-title: "Disk usage and cleanup"
-description: "See what takes space, and remove the files you no longer need."
+title: 'Disk use and cleanup'
+description: 'Move the game data folder, see what takes space, and clear caches without touching worlds.'
 ---
 
-<Callout type="info" title="This page is being written">
-The guide structure is ready; the text is not written yet. Check back soon.
-</Callout>
+Two settings pages deal with disk use. **Settings** → **Storage** holds the folder choices and the cleanup tool; **Settings** → **Versions** holds the installer retention rule.
+
+## Where the data lives
+
+**Game data directory** in Storage is where installed versions and game data go. Leave it empty to use the default directory, which the launcher shows under **Resolved to**.
+
+If the effective directory differs from the value in the field, the page warns that an environment variable or a higher-priority setting is taking precedence. In that case changing this field has no effect until the other source is removed.
+
+**Versions root**, on the Versions page, is the folder that holds all installed instances. It is compatible with an existing LeviLauncher install directory, so pointing it at one lets the launcher use those versions. A `COPPER_VERSIONS_DIR` environment variable overrides it for the current process, and the page says so when that happens.
+
+Moving either folder is best done before it grows past a few tens of gigabytes.
+
+## Cleanable storage
+
+**Cleanable storage** breaks the launcher's own files into three groups:
+
+- **Caches**.
+- **Temporary files**.
+- **Logs**.
+
+Each group lists its categories with the space they take:
+
+- **Translation cache** holds models and translated strings. They are downloaded again when next needed.
+- **Metadata cache** holds version manifests and resource indexes. They refresh online after removal.
+- **Loader components** are the component packages for each loader. They are reinstalled on the next launch.
+- **Registry cache** is the metadata cache for mods and modpacks.
+- **Installer cache** holds downloaded installers. They must be downloaded again after removal.
+- **Download temporary files** are leftovers from interrupted downloads and extraction. They are safe to delete.
+- **Logs** are the launcher logs available for cleanup.
+
+The total is the sum of those categories, not the size of the game data folder.
+
+## Cleaning
+
+**Clean storage** opens the cleanup page. It says plainly that only caches, temporary files, and logs are removed, and that game files, saves, and settings are kept.
+
+1. Wait for the scan, or start selecting categories that have already finished. Cleaning waits for the scan to complete before it runs.
+2. Tick the categories to remove, or **Select all**.
+3. Check **Estimated space to free**.
+4. Click **Clean selected** and confirm. The confirmation repeats the size and notes that it cannot be undone.
+
+When it finishes, a toast reports the freed size, for example **Freed 1.2 GB**. Opening the game again rebuilds the metadata and loader caches it needs, which can make the first launch slower than usual.
+
+## Installer retention
+
+Downloaded installers are reused instead of fetched again. **Delete installers after** on the Versions page decides how long they stay:
+
+**Immediately after install**, **1 day**, **3 days**, **7 days**, **30 days**, or **Never**.
+
+Choose **Never** if you install the same version repeatedly on a slow connection, and **Immediately after install** if space matters more.
+
+## Related
+
+- [Install the launcher](../../getting-started/install/)
+- [Manage instances](../../games/instances/)
+- [Settings and data](../general/)
