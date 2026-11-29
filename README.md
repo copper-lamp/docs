@@ -16,6 +16,8 @@ pnpm run test:export
 
 GitHub Actions supplies `NEXT_PUBLIC_BASE_PATH` from Pages, normally `/docs`. To reproduce that build locally, set the variable for both `build` and `test:export`. Publish `out/` as a static artifact, retaining `_next/`, `404.html`, and `search-index.json`.
 
+`pnpm-workspace.yaml` allows esbuild's install script and disables pnpm's release-age gate so CI installs the versions pinned in `pnpm-lock.yaml`; upgrade dependencies deliberately and commit the lockfile.
+
 ## Interface
 
 The interface is the stock Fumadocs UI: guides render in the official Glass layout (`fumadocs-ui/layouts/glass`) and the theme is the official VitePress theme. `app/global.css` only imports `fumadocs-ui/css/generated/glass.css`, `fumadocs-ui/css/vitepress.css` and `fumadocs-ui/css/preset.css`; do not add a custom palette, component styles, or borders. The homepage project index is plain Tailwind utilities over the theme's `fd-*` tokens.
